@@ -1,0 +1,425 @@
+/* CSS Variables for Glassmorphism & Sci-Fi Theme */
+:root {
+    --bg-color: #0b0c10;
+    --glass-bg: rgba(20, 24, 34, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --primary-glow: #66fcf1;
+    --secondary-color: #45a29e;
+    --text-main: #c5c6c7;
+    --text-bright: #ffffff;
+    --gradient-accent: linear-gradient(135deg, #66fcf1, #45a29e);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Cosmic Effect */
+.cosmos-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle at 15% 50%, rgba(20, 80, 100, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(102, 252, 241, 0.1) 0%, transparent 50%);
+    z-index: -1;
+}
+
+/* Headings */
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--text-bright);
+    letter-spacing: 1px;
+}
+
+.accent {
+    color: var(--primary-glow);
+    text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+}
+
+.accent-text {
+    color: var(--primary-glow);
+    font-weight: 600;
+}
+
+/* Header */
+.glass-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Grid Layout */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* Glass Panels */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(102, 252, 241, 0.3);
+}
+
+.glass-panel h2 {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 0.5rem;
+}
+
+/* Specific Panel Placements */
+.controls-panel {
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+}
+
+.viz-panel {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.2d-panel {
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+}
+
+.tutorial-panel {
+    grid-column: 1 / 3;
+    grid-row: 3 / 4;
+}
+
+/* Forms & Controls */
+.control-group {
+    margin-bottom: 1.5rem;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.val-badge {
+    background: var(--gradient-accent);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    float: right;
+    font-weight: bold;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--primary-glow);
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--primary-glow);
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.2rem;
+}
+
+.num-input {
+    width: 60px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--secondary-color);
+    color: var(--text-bright);
+    border-radius: 4px;
+    padding: 2px 5px;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+}
+
+.range-hint {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.75rem;
+    display: block;
+}
+
+/* Info Cards inside Controls */
+.info-group {
+    margin-top: 1.5rem;
+    background: rgba(0,0,0,0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.info-group h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+}
+
+.expectation-list {
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+.expectation-list li {
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Layout for Plots */
+.plot-container {
+    flex-grow: 1;
+    width: 100%;
+    min-height: 400px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.small-plot {
+    min-height: 300px;
+}
+
+.plot-rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Utilities */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.glass-btn {
+    background: rgba(69, 162, 158, 0.2);
+    border: 1px solid var(--secondary-color);
+    color: var(--primary-glow);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+    background: var(--primary-glow);
+    color: #000;
+    box-shadow: 0 0 15px rgba(102, 252, 241, 0.6);
+}
+
+.viz-caption {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Theory Grid */
+.theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.theory-card {
+    background: rgba(0,0,0,0.25);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.theory-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--primary-glow);
+}
+
+.wavefunction-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    min-width: 600px;
+}
+
+.wavefunction-table th, .wavefunction-table td {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.8rem;
+    text-align: left;
+}
+
+.wavefunction-table th {
+    background: rgba(102, 252, 241, 0.1);
+    color: var(--primary-glow);
+}
+
+.theory-card ul {
+    padding-left: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.math-scale {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 1rem 0;
+    padding: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .controls-panel {
+        grid-column: 1 / 2;
+        grid-row: auto;
+    }
+    .viz-panel {
+        grid-column: 1 / 2;
+        grid-row: auto;
+    }
+    .2d-panel {
+        grid-column: 1 / 2;
+        grid-row: auto;
+        min-height: 600px;
+    }
+    .plot-rows {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Floating State Overlay */
+.state-overlay {
+    position: fixed;
+    top: 25px;
+    right: 35px;
+    background: rgba(10, 15, 30, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 252, 241, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(69, 162, 158, 0.2);
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: var(--text-bright);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.state-display {
+    font-size: 1.15rem;
+    cursor: default;
+    white-space: nowrap;
+}
+
+.state-dropdown {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.state-overlay:hover .state-dropdown {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 12px;
+    border-top: 1px dashed rgba(102, 252, 241, 0.3);
+    padding-top: 12px;
+}
+
+.input-row-mini {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    width: 100%;
+    gap: 20px;
+}
+
+.mini-input {
+    width: 45px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--secondary-color);
+    color: var(--primary-glow);
+    border-radius: 4px;
+    padding: 2px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.mini-input:focus {
+    border-color: var(--primary-glow);
+    background: rgba(102, 252, 241, 0.15);
+    color: var(--text-bright);
+}

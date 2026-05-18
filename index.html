@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>氫原子位能井與波函數 3D 視覺化實驗室</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Plotly.js for charts -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <!-- MathJax for formulas -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Main Style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="state-overlay" class="state-overlay">
+        <div id="state-display" class="state-display">狀態: \( |n, l, m\rangle = |3, 1, 0\rangle \)</div>
+        <div class="state-dropdown">
+            <div class="input-row-mini">
+                <label>主量子數 (n): </label>
+                <input type="number" id="overlay-n" class="mini-input" min="1" max="5" value="3">
+            </div>
+            <div class="input-row-mini">
+                <label>角量子數 (l): </label>
+                <input type="number" id="overlay-l" class="mini-input" min="0" max="2" value="1">
+            </div>
+            <div class="input-row-mini">
+                <label>磁量子數 (m): </label>
+                <input type="number" id="overlay-m" class="mini-input" min="-1" max="1" value="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="cosmos-bg"></div>
+
+    <header class="glass-header">
+        <h1>Hydrogen Atom <span class="accent">Quantum Visualizer</span></h1>
+        <p>探索氫原子的位能井、三維波函數電子雲空間與期望值</p>
+    </header>
+
+    <main class="dashboard-grid">
+        
+        <!-- Controls & Information Panel -->
+        <section class="glass-panel controls-panel">
+            <h2>量子數控制板 (Quantum Numbers)</h2>
+            <div class="control-group">
+                <label>主量子數 N (大小與能量):</label>
+                <div class="input-row">
+                    <input type="range" id="n-slider" min="1" max="5" value="3" step="1">
+                    <input type="number" id="n-num" min="1" max="5" value="3" class="num-input">
+                </div>
+                <small class="range-hint">範圍: 1 ~ 5</small>
+            </div>
+            
+            <div class="control-group">
+                <label>角量子數 L (形狀):</label>
+                <div class="input-row">
+                    <input type="range" id="l-slider" min="0" max="2" value="1" step="1">
+                    <input type="number" id="l-num" min="0" max="2" value="1" class="num-input">
+                </div>
+                <small id="l-hint" class="range-hint">範圍: 0 ~ N-1 (當前 0~2)</small>
+            </div>
+
+            <div class="control-group">
+                <label>磁量子數 M (空間方向):</label>
+                <div class="input-row">
+                    <input type="range" id="m-slider" min="-1" max="1" value="0" step="1">
+                    <input type="number" id="m-num" min="-1" max="1" value="0" class="num-input">
+                </div>
+                <small id="m-hint" class="range-hint">範圍: -L ~ L (當前 -1~1)</small>
+            </div>
+
+            <div class="info-group">
+                <h3>軌域資訊</h3>
+                <p><strong>軌域種類 (s,p,d,f):</strong> <span id="orbital-type" class="accent-text">3p</span></p>
+                <p><strong>能階 (Energy):</strong> <span id="energy-val" class="accent-text">-1.511 eV</span></p>
+            </div>
+
+            <div class="info-group">
+                <h3>期望值與物理意義 (Expectations)</h3>
+                <p style="font-size:0.85em; color:#aaa; margin-bottom: 0.5rem;"><strong>r 代表什麼？</strong> r 是電子到原子核的直線距離。這些期望值反映了多次測量物理量的統計平均。</p>
+                <ul class="expectation-list">
+                    <li>\( \langle r \rangle \): <span id="exp-r"></span> \( a_0 \)</li>
+                    <li>\( \langle r^2 \rangle \): <span id="exp-r2"></span> \( a_0^2 \)</li>
+                    <li>\( \langle \frac{1}{r} \rangle \): <span id="exp-1-r"></span> \( \frac{1}{a_0} \)</li>
+                    <li>\( \langle \frac{1}{r^2} \rangle \): <span id="exp-1-r2"></span> \( \frac{1}{a_0^2} \)</li>
+                </ul>
+                <div style="font-size:0.8rem; margin-top:0.5rem; color:#888;">
+                    <strong>物理意義：</strong><br>
+                    • \(\langle r \rangle\)：電子離原子的平均半徑尺寸。<br>
+                    • \(\langle \frac{1}{r} \rangle\)：與電子的平均靜電位能直接相關 (\(V \propto -1/r\))。<br>
+                    • \(\langle \frac{1}{r^2} \rangle\)：與自旋-軌道角動量耦合(Spin-Orbit Coupling) 的強度及相對論效應修正相關。
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Panel (3D) -->
+        <section class="glass-panel viz-panel">
+            <div class="panel-header">
+                <h2>三維波函數電子雲 (3D Electron Cloud)</h2>
+                <div class="controls-action">
+                    <button id="regenerate-btn" class="glass-btn">重新生成雲點 (Regenerate Density)</button>
+                </div>
+            </div>
+            <div id="plot-3d" class="plot-container"></div>
+            <div class="viz-caption" style="margin-bottom: 2rem;">
+                上述圖表可以任意旋轉觀看。由於採取體積渲染演算法，較高階軌域切換時需要稍等片刻。
+            </div>
+            
+            <div class="info-group" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                <h3 style="color: var(--primary-color);">實時動態波函數解析解 (The Wavefunction Formula)</h3>
+                <div id="dynamic-formula" style="width: 100%; display: flex; justify-content: center; align-items: center; overflow-x: auto; margin-top: 1rem; padding: 1rem 0;">
+                    <p>選擇量子數以顯示其波函數。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Panel (2D) -->
+        <section class="glass-panel 2d-panel">
+            <h2>徑向函數與機率分佈 (Radial Distributions)</h2>
+            <div class="plot-rows">
+                <div id="plot-2d-wave" class="plot-container small-plot"></div>
+                <div id="plot-2d-prob" class="plot-container small-plot"></div>
+            </div>
+        </section>
+
+        <!-- Physics Explanations -->
+        <section class="glass-panel tutorial-panel">
+            <h2>氫原子波函數與位能井原理解析</h2>
+            
+            <div class="theory-grid">
+                <div class="theory-card">
+                    <h3>什麼是位能函數？</h3>
+                    <p>氫原子模型中，電子受到原子核 (質子) 的庫侖靜電吸引力。位能函數表示為：</p>
+                    <p class="math-scale">\( V(r) = - \frac{e^2}{4 \pi \epsilon_0 r} \)</p>
+                    <p>這是一個中心力場，意味著力只與半徑 \( r \) 有關，形成了電子的「位能井」，將電子束縛在原子核周圍。</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>薛丁格方程式與波函數</h3>
+                    <p>波函數 \( \psi (r, \theta, \phi) \) 描述了電子的量子狀態。波函數本身是複數，其絕對值平方 \( |\psi|^2 \) 則代表在空間某點找到電子的「機率密度」。</p>
+                    <p>氫原子的波函數可分離變數解為：</p>
+                    <p class="math-scale">\( \psi_{nlm}(r, \theta, \phi) = R_{nl}(r) Y_l^m(\theta, \phi) \)</p>
+                    <p>其中 \( R_{nl} \) 為徑向函數，\( Y_l^m \) 為球諧函數。</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>期望值 (Expectation Values)</h3>
+                    <p>物理量的期望值是通過對全空間的機率加權平均獲得的。例如測量距離的期望值：</p>
+                    <p class="math-scale">\( \langle r \rangle = \int_0^\infty r \cdot P_{nl}(r) dr \)</p>
+                    <p>期望值代表了多次測量同一狀態下物理量的平均結果。這對於計算偶極矩、核磁共振屏蔽效應等具有重要意義。</p>
+                </div>
+
+                <div class="theory-card">
+                    <h3>實際應用與形狀 (s, p, d, f)</h3>
+                    <p>不同角量子數 \( l \) 對應不同形狀的電子雲：</p>
+                    <ul>
+                        <li><strong>s 軌域 (l=0)</strong>: 球對稱，無方向性。</li>
+                        <li><strong>p 軌域 (l=1)</strong>: 啞鈴型，有特定的方向性 (x, y, z)，對於化學鍵(如共價鍵)的形成方向決定了分子的立體結構。</li>
+                        <li><strong>d 軌域 (l=2)</strong>: 苜蓿葉型，常見於過渡金屬，造就了其豐富的光學、磁學特性及催化能力。</li>
+                    </ul>
+                </div>
+                <div class="theory-card" style="grid-column: 1 / -1; margin-top: 1rem;">
+                    <h3>完整總波函數 (The Total Wavefunction)</h3>
+                    <p>求解獨立方程式後，我們得到 \(\Phi_m(\phi)\), \(\Theta_{l,m}(\theta)\) 與 \(R_{n,l}(r)\)。總波函數為這三個變數的乘積：</p>
+                    <p class="math-scale">\( \psi_{n,l,m}(r, \theta, \phi) = R_{n,l}(r) \cdot \Theta_{l,m}(\theta) \cdot \Phi_m(\phi) \)</p>
+                    <p>展開為完整的解析表達式 (參考教科書推導)：</p>
+                    <p class="math-scale" style="font-size: 0.9em; overflow-x: auto; padding: 1rem;">
+                        \( \psi_{n,l,m}(r, \theta, \phi) = \sqrt{\left(\frac{2Z}{na_0}\right)^3 \frac{(n-l-1)!}{2n\{(n+l)!\}^3}} e^{-\frac{Zr}{na_0}} \left(\frac{2Zr}{na_0}\right)^l \sum_{k=0}^{n-l-1} (-1)^{k+1} \frac{\{(n+l)!\}^2 \left(\frac{2Zr}{na_0}\right)^k}{(n-l-1-k)! (2l+1+k)! k!} \times \sqrt{\frac{2l+1}{2}\frac{(l-m)!}{(l+m)!}} P_l^m(\cos\theta) \times \frac{1}{\sqrt{2\pi}} e^{im\phi} \)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
